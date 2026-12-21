@@ -99,7 +99,3 @@ npm run preview   # tester le build (service worker compris)
 
 - **Android (Chrome)** : ouvrir le lien puis toucher « 📲 Installer l'app sur le téléphone », ou menu ⋮ → *Installer l'application*.
 - **iPhone (Safari)** : bouton *Partager* → *Sur l'écran d'accueil*.
-
----
-
-Joyeux Noël ! 🎅
