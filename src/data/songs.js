@@ -1,0 +1,25 @@
+// Les grands classiques de Noël. Pas de paroles ni d'audio (droits d'auteur) :
+// l'app ouvre la chanson sur YouTube ou Spotify.
+export const SONGS = [
+  { title: "Petit Papa Noël", artist: "Tino Rossi", year: 1946, lang: "fr", emoji: "🎅" },
+  { title: "Vive le vent", artist: "Traditionnel", lang: "fr", emoji: "🔔" },
+  { title: "Douce nuit", artist: "Traditionnel", lang: "fr", emoji: "🌙" },
+  { title: "Mon beau sapin", artist: "Traditionnel", lang: "fr", emoji: "🎄" },
+  { title: "Il est né le divin enfant", artist: "Traditionnel", lang: "fr", emoji: "⭐" },
+  { title: "Les anges dans nos campagnes", artist: "Traditionnel", lang: "fr", emoji: "👼" },
+  { title: "Minuit, chrétiens", artist: "Adolphe Adam", lang: "fr", emoji: "🕯️" },
+  { title: "La Marche des Rois", artist: "Traditionnel", lang: "fr", emoji: "👑" },
+  { title: "Le Petit Renne au nez rouge", artist: "Adaptation française", lang: "fr", emoji: "🦌" },
+  { title: "All I Want for Christmas Is You", artist: "Mariah Carey", year: 1994, lang: "en", emoji: "💖" },
+  { title: "Last Christmas", artist: "Wham!", year: 1984, lang: "en", emoji: "💔" },
+  { title: "Jingle Bell Rock", artist: "Bobby Helms", year: 1957, lang: "en", emoji: "🎸" },
+  { title: "Rockin' Around the Christmas Tree", artist: "Brenda Lee", year: 1958, lang: "en", emoji: "💃" },
+  { title: "White Christmas", artist: "Bing Crosby", year: 1942, lang: "en", emoji: "❄️" },
+  { title: "Feliz Navidad", artist: "José Feliciano", year: 1970, lang: "en", emoji: "🎉" },
+  { title: "Let It Snow! Let It Snow! Let It Snow!", artist: "Dean Martin", lang: "en", emoji: "☃️" },
+  { title: "It's Beginning to Look a Lot Like Christmas", artist: "Michael Bublé", year: 2011, lang: "en", emoji: "🎁" },
+  { title: "Santa Tell Me", artist: "Ariana Grande", year: 2014, lang: "en", emoji: "💌" },
+  { title: "Underneath the Tree", artist: "Kelly Clarkson", year: 2013, lang: "en", emoji: "🎀" },
+  { title: "Happy Xmas (War Is Over)", artist: "John Lennon & Yoko Ono", year: 1971, lang: "en", emoji: "🕊️" },
+  { title: "Do They Know It's Christmas?", artist: "Band Aid", year: 1984, lang: "en", emoji: "🌍" },
+];

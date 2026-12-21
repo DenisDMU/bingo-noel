@@ -12,6 +12,7 @@ Petite application web à installer sur son téléphone pour pimenter les soiré
 
 - **🎄 Bingo** : grille de clichés tirés au hasard parmi 60 situations, 4 tailles au choix via le bouton ❄️ (3×3, 4×4, 4×6, 5×5). Lignes, colonnes et diagonales sont détectées automatiquement.
 - **❓ Quiz** : 10 questions sur les traditions de Noël, tirées parmi 24, avec une explication après chaque réponse.
+- **🎶 Chants** : les grands classiques de Noël en français et en anglais (de *Petit Papa Noël* à Mariah Carey), à écouter sur YouTube ou Spotify, avec un bouton 🎲 Surprise.
 - **⏳ Jusqu'à Noël** : compte à rebours en direct jusqu'au 25 décembre.
 - **Animations** : traîneau du Père Noël, neige, confettis, cases qui tombent comme des cadeaux, chiffres qui basculent, vibration à chaque bingo.
 - **Comme une vraie app** : installable sur l'écran d'accueil, plein écran, hors ligne, partie sauvegardée, **mise à jour automatique** à chaque déploiement.
@@ -43,9 +44,10 @@ src/
 ├── features/
 │   ├── bingo/                # bingo.js (règles) · useBingo.js (état + sauvegarde) · composants
 │   ├── quiz/                 # quiz.js (partie, verdict) · QuizPage.jsx
+│   ├── songs/                # songs.js (filtres, liens d'écoute) · SongsPage.jsx
 │   ├── countdown/            # countdown.js (calcul) · CountdownPage.jsx
 │   └── install/              # bouton « Installer l'app »
-├── data/                     # les 60 situations et les 24 questions
+├── data/                     # les situations, les questions et les chants
 ├── lib/                      # utilitaires (hasard, stockage, vibration)
 ├── pwa/                      # enregistrement et mise à jour du service worker
 ├── styles/                   # thème et styles globaux
@@ -91,6 +93,7 @@ npm run preview   # tester le build (service worker compris)
 - **Les situations du bingo** : `src/data/situations.js` (ajouter à la fin, sans réordonner : la sauvegarde garde les numéros des cases)
 - **Les questions du quiz** : `src/data/questions.js` (la bonne réponse est toujours la première, l'ordre est mélangé à l'affichage)
 - **Les tailles de grille** : `SIZES` dans `src/features/bingo/bingo.js`
+- **Les chants** : `src/data/songs.js` (pas de paroles ni d'audio, pour respecter les droits d'auteur : l'app ouvre la chanson sur YouTube ou Spotify)
 
 ## Installer l'app sur un téléphone
 
