@@ -1,6 +1,7 @@
 // Transforme le sapin décoré en image PNG, puis l'envoie avec le partage du téléphone
 // (WhatsApp, Messages…) ou la télécharge si le partage n'est pas disponible.
-import { DECORATIONS, TREE_BOX, lightBulbs } from "./treeAssets.js";
+import { VIEW_H, VIEW_W, bulbShape, garlandRows, wirePath } from "./garlandShape.js";
+import { DECORATIONS, TREE_BOX } from "./treeAssets.js";
 
 const W = 900;
 const H = 1200;
@@ -48,22 +49,34 @@ export async function renderTree({ background, tree, lights, items }) {
   );
 
   if (lights.length) {
-    lightBulbs().forEach((b, i) => {
-      const x = (b.x / 100) * W;
-      const y = (b.y / 100) * H;
-      const color = lights[i % lights.length];
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, 26);
-      glow.addColorStop(0, color);
-      glow.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(x, y, 26, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, 8, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    // Même guirlande qu'à l'écran, dessinée dans le repère 300 × 400.
+    ctx.save();
+    ctx.scale(W / VIEW_W, H / VIEW_H);
+    let n = 0;
+    for (const points of garlandRows()) {
+      ctx.strokeStyle = "#173b25";
+      ctx.lineWidth = 1.6;
+      ctx.stroke(new Path2D(wirePath(points)));
+      for (const { x, y, angle } of bulbShape(points)) {
+        const color = lights[n++ % lights.length];
+        ctx.save();
+        ctx.translate(x, y + 1);
+        ctx.rotate((angle * Math.PI) / 180);
+        const glow = ctx.createRadialGradient(0, 7, 0, 0, 7, 11);
+        glow.addColorStop(0, color);
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 7, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#1f5a37";
+        ctx.fillRect(-1.7, -0.5, 3.4, 3);
+        ctx.fillStyle = color;
+        ctx.fill(new Path2D("M0 2.4c-2.6 0-3.6 2.6-3.6 4.6 0 2.6 1.8 4.8 3.6 5.6 1.8-.8 3.6-3 3.6-5.6 0-2-1-4.6-3.6-4.6Z"));
+        ctx.restore();
+      }
+    }
+    ctx.restore();
   }
 
   for (const item of items) {

@@ -6,6 +6,33 @@ const COLORS = ["#c3112b", "#1f5a37", "#fff6e8", "#d9a520", "#e0364d", "#6fbf8a"
 const CREAM = "#fff6e8";
 const LIFETIME = { confetti: 260, sparkle: 55, snow: 2000 };
 
+/** Halo de neige flou, dessiné une seule fois puis réutilisé pour chaque flocon. */
+const FLAKE = (() => {
+  const c = typeof document !== "undefined" ? document.createElement("canvas") : null;
+  if (!c) return null;
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  const grad = g?.createRadialGradient?.(32, 32, 0, 32, 32, 32);
+  if (!grad) return c; // canvas factice (tests)
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.25, "rgba(255,255,255,.85)");
+  grad.addColorStop(0.55, "rgba(255,255,255,.25)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  return c;
+})();
+
+/** Profondeur 0 (loin) → 1 (près) : taille, vitesse, balancement et opacité. */
+export function snowflakeDepth(depth) {
+  return {
+    size: 1.2 + depth * depth * 4.2,
+    vy: 0.5 + depth * 1.6,
+    sway: 0.25 + depth * 0.6,
+    alpha: 0.35 + depth * 0.4,
+  };
+}
+
 function drawStar(ctx, x, y, size) {
   ctx.beginPath();
   for (let i = 0; i < 8; i++) {
@@ -105,16 +132,12 @@ export function createParticleEngine({ canvas, sleigh, reducedMotion }) {
       drawStar(ctx, p.x, p.y, p.size);
       ctx.globalAlpha = 1;
     } else {
+      // Flocon doux : un halo flou pré-dessiné, plus net et plus pâle au loin, plus gros et flou de près.
       p.y += p.vy;
-      p.x += Math.sin(p.life / 30 + p.phase) * 0.5;
-      ctx.globalAlpha = 0.9;
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "rgba(31,90,55,.28)";
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      p.x += Math.sin(p.life / 40 + p.phase) * p.sway;
+      const d = p.size * 4;
+      ctx.globalAlpha = p.alpha * Math.min(1, p.life / 20); // apparition en fondu
+      ctx.drawImage(FLAKE, p.x - d / 2, p.y - d / 2, d, d);
       ctx.globalAlpha = 1;
     }
   }
@@ -130,8 +153,7 @@ export function createParticleEngine({ canvas, sleigh, reducedMotion }) {
         kind: "snow",
         x: Math.random() * width,
         y: -8,
-        vy: 0.8 + Math.random() * 1.4,
-        size: 1.6 + Math.random() * 2.8,
+        ...snowflakeDepth(Math.random()),
         phase: Math.random() * Math.PI * 2,
         life: 0,
       });

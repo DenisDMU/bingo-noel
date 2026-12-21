@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useFx } from "../../../effects/fxContext.js";
 import { capturePointer } from "../../../lib/pointer.js";
 import { readJSON, writeJSON } from "../../../lib/storage.js";
 import { shareTree } from "./shareTree.js";
-import { BACKGROUNDS, DECORATIONS, LIGHTS, TREES, TREE_BOX, lightBulbs } from "./treeAssets.js";
+import { Garland } from "./Garland.jsx";
+import { BACKGROUNDS, DECORATIONS, LIGHTS, TREES, TREE_BOX } from "./treeAssets.js";
 
 const STORAGE_KEY = "bingo-noel-sapin";
 const DEFAULT = { background: "salon", tree: "classic", lights: "multi", items: [] };
@@ -18,7 +19,8 @@ export function TreeDecorator() {
   const [sharing, setSharing] = useState(false);
   const stageRef = useRef(null);
   const drag = useRef(null);
-  const bulbs = useMemo(() => lightBulbs(), []);
+  const [ghost, setGhost] = useState(null); // décoration tenue au bout du doigt depuis la boîte
+  const pick = useRef(null);
 
   const background = BACKGROUNDS.find((b) => b.id === state.background) ?? BACKGROUNDS[0];
   const tree = TREES.find((t) => t.id === state.tree) ?? TREES[0];
@@ -67,6 +69,32 @@ export function TreeDecorator() {
     }
   }
 
+  // Glisser-déposer depuis la boîte : on suit le doigt, et on pose si on lâche sur la scène.
+  function onPickDown(e, decoId) {
+    capturePointer(e);
+    pick.current = { decoId, x: e.clientX, y: e.clientY, moved: false };
+  }
+  function onPickMove(e) {
+    const p = pick.current;
+    if (!p) return;
+    if (!p.moved && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) return;
+    p.moved = true;
+    setGhost({ decoId: p.decoId, x: e.clientX, y: e.clientY });
+  }
+  function onPickUp(e) {
+    const p = pick.current;
+    pick.current = null;
+    setGhost(null);
+    if (!p) return;
+    setSelected(p.decoId);
+    if (!p.moved) return; // simple toucher : on choisit la décoration
+    const { x, y } = pointToPercent(e);
+    if (x >= 0 && x <= 100 && y >= 0 && y <= 100) {
+      update((s) => ({ items: [...s.items, { id: nextId++, decoId: p.decoId, x, y }] }));
+      fx.buzz(12);
+    }
+  }
+
   async function share() {
     setSharing(true);
     try {
@@ -88,7 +116,7 @@ export function TreeDecorator() {
   return (
     <div className="tree-game">
       <p className="game-help">
-        Choisis une décoration puis touche le sapin pour la poser. Fais-la glisser pour la déplacer, ou hors du cadre pour l’enlever.
+        Fais glisser une décoration de la boîte jusqu’au sapin. Déplace-la du bout du doigt, ou fais-la glisser hors du cadre pour l’enlever.
       </p>
 
       <div
@@ -107,21 +135,7 @@ export function TreeDecorator() {
           style={{ left: `${TREE_BOX.left}%`, top: `${TREE_BOX.top}%`, width: `${TREE_BOX.width}%` }}
         />
 
-        {lights.colors.length > 0 && (
-          <div className="bulbs" aria-hidden="true">
-            {bulbs.map((b, i) => (
-              <i
-                key={i}
-                style={{
-                  left: `${b.x}%`,
-                  top: `${b.y}%`,
-                  "--c": lights.colors[i % lights.colors.length],
-                  animationDelay: `${(i % 3) * 0.45}s`,
-                }}
-              />
-            ))}
-          </div>
-        )}
+        <Garland colors={lights.colors} />
 
         <AnimatePresence>
           {state.items.map((item) => {
@@ -158,12 +172,28 @@ export function TreeDecorator() {
             aria-checked={d.id === selected}
             aria-label={d.label}
             className="deco-pick"
+            onPointerDown={(e) => onPickDown(e, d.id)}
+            onPointerMove={onPickMove}
+            onPointerUp={onPickUp}
+            onPointerCancel={() => {
+              pick.current = null;
+              setGhost(null);
+            }}
             onClick={() => setSelected(d.id)}
           >
             <img src={d.src} alt="" draggable={false} />
           </button>
         ))}
       </div>
+
+      {ghost && (
+        <img
+          className="deco-ghost"
+          src={DECORATIONS.find((d) => d.id === ghost.decoId).src}
+          alt=""
+          style={{ left: ghost.x, top: ghost.y }}
+        />
+      )}
 
       <TreeOptions label="Sapin" options={TREES} value={state.tree} onChange={(tree) => update({ tree })} />
       <TreeOptions label="Décor" options={BACKGROUNDS} value={state.background} onChange={(background) => update({ background })} />

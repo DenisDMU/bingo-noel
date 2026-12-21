@@ -57,7 +57,7 @@ export const DECORATIONS = [
 ];
 
 /** Emplacement du sapin dans la scène 3:4, en % (le même pour l'affichage et l'image partagée). */
-export const TREE_BOX = { left: 14, top: 26, width: 72, height: 72 };
+export const TREE_BOX = { left: 5, top: 9, width: 90 };
 
 export const LIGHTS = [
   { id: "off", label: "Éteinte", colors: [] },
@@ -68,23 +68,23 @@ export const LIGHTS = [
 ];
 
 /**
- * Les ampoules de la guirlande : des rangées qui pendent en arc sur le cône du sapin.
- * Coordonnées en % de la scène. Le sapin occupe 72 % de la largeur, centré, posé en bas (voir TREE_BOX).
+ * La guirlande : des rangées de fil qui pendent en arc sur le cône du sapin,
+ * avec une ampoule tous les quelques centimètres. Coordonnées en % de la scène.
  */
-export function lightBulbs(rows = 5) {
-  const bulbs = [];
-  const top = 33;
-  const bottom = 81;
-  for (let r = 0; r < rows; r++) {
-    const y = top + ((bottom - top) * (r + 0.6)) / rows;
-    const half = 4 + ((y - top) / (bottom - top)) * 21;
+export function garlandRows(rows = 5) {
+  const top = 22;
+  const bottom = 78;
+  return Array.from({ length: rows }, (_, r) => {
+    const y = top + ((bottom - top) * (r + 0.55)) / rows;
+    const half = 5 + ((y - top) / (bottom - top)) * 27;
     const count = 4 + r * 2;
-    for (let i = 0; i <= count; i++) {
+    const tilt = r % 2 ? -2.5 : 2.5; // une rangée descend vers la droite, la suivante vers la gauche
+    return Array.from({ length: count + 1 }, (_, i) => {
       const t = i / count;
-      const x = 50 - half + t * half * 2;
-      const sag = Math.sin(Math.PI * t) * 3.2; // la guirlande pend au milieu
-      bulbs.push({ x, y: y - 3 + sag + (r % 2 ? 0 : t * 2), row: r, i });
-    }
-  }
-  return bulbs;
+      return { x: 50 - half + t * half * 2, y: y - tilt / 2 + t * tilt + Math.sin(Math.PI * t) * 3.4 };
+    });
+  });
 }
+
+/** Toutes les ampoules, à plat. */
+export const lightBulbs = (rows) => garlandRows(rows).flat();

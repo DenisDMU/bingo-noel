@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useRef, useState } from "react";
 import { useFx } from "../../../effects/fxContext.js";
 import { capturePointer } from "../../../lib/pointer.js";
@@ -14,6 +14,7 @@ export function PixelArt() {
   const [drawingId, setDrawingId] = useState(saved.drawingId ?? DRAWINGS[0].id);
   const [paintedBy, setPaintedBy] = useState(saved.painted ?? {});
   const [color, setColor] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const painting = useRef(false);
 
   const drawing = DRAWINGS.find((d) => d.id === drawingId) ?? DRAWINGS[0];
@@ -65,6 +66,7 @@ export function PixelArt() {
   function choose(id) {
     setDrawingId(id);
     setColor(null);
+    setDrawerOpen(false);
     writeJSON(STORAGE_KEY, { drawingId: id, painted: paintedBy });
   }
 
@@ -76,23 +78,54 @@ export function PixelArt() {
     <div className="pixel">
       <p className="game-help">Choisis une couleur, puis colorie les cases qui ont son numéro. Tu peux glisser le doigt !</p>
 
-      <div className="chips pixel-pick" role="radiogroup" aria-label="Dessin">
-        {DRAWINGS.map((d, i) => {
-          const finished = isComplete(d, paintedBy[d.id] ?? {});
-          return (
-            <button
-              key={d.id}
-              type="button"
-              role="radio"
-              aria-checked={d.id === drawing.id}
-              className="chip"
-              onClick={() => choose(d.id)}
-            >
-              {finished ? d.emoji : `🎨 ${i + 1}`}
-            </button>
-          );
-        })}
+      <div className="px-top">
+        <button type="button" className="px-drawer-btn" aria-expanded={drawerOpen} onClick={() => setDrawerOpen((o) => !o)}>
+          ☰ Dessins
+        </button>
+        <span className="px-current">
+          {done ? `${drawing.emoji} ${drawing.name}` : `Dessin mystère n°${DRAWINGS.indexOf(drawing) + 1}`}
+        </span>
       </div>
+
+      <div className="px-stage">
+        <AnimatePresence>
+          {drawerOpen && (
+            <motion.aside
+              className="px-drawer"
+              initial={{ x: "-105%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-105%" }}
+              transition={{ type: "spring", stiffness: 380, damping: 34 }}
+            >
+              <div role="radiogroup" aria-label="Dessin">
+                {DRAWINGS.map((d, i) => {
+                  const cells = paintCells(d);
+                  const mine = paintedBy[d.id] ?? {};
+                  const ok = cells.filter((c) => mine[c.index] === c.code).length;
+                  const finished = ok === cells.length;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={d.id === drawing.id}
+                      className="px-item"
+                      onClick={() => choose(d.id)}
+                    >
+                      <span className="px-item-ic" aria-hidden="true">
+                        {finished ? d.emoji : "🎨"}
+                      </span>
+                      <span>
+                        <b>{finished ? d.name : `Mystère n°${i + 1}`}</b>
+                        <small>{finished ? "Terminé ✅" : `${Math.round((ok / cells.length) * 100)} %`}</small>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.aside>
+          )}
+        </AnimatePresence>
 
       <div
         className={`px-grid${done ? " done" : ""}`}
@@ -124,6 +157,7 @@ export function PixelArt() {
           }),
         )}
       </div>
+      </div>
 
       <p className="px-progress">
         {done ? (
@@ -136,6 +170,7 @@ export function PixelArt() {
       </p>
 
       <div className="px-palette" role="radiogroup" aria-label="Couleur">
+        <span className="px-thumb" aria-hidden="true" />
         {colors.map((c) => (
           <button
             key={c.code}
@@ -151,6 +186,9 @@ export function PixelArt() {
           </button>
         ))}
       </div>
+      <p className="px-color-name">
+        🖌️ {colors.find((c) => c.code === current)?.number} · {colors.find((c) => c.code === current)?.name}
+      </p>
 
       <div className="game-actions">
         <button type="button" className="pill ghost" onClick={restart}>
