@@ -33,7 +33,21 @@ h1{margin:0;text-align:center;font-size:clamp(28px,8vw,40px);line-height:1.05;co
 .holly{display:block;margin:10px auto 14px}
 
 /* Bingo */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:4px 2px 0;margin:0;list-style:none}
+/* Sélecteur de taille */
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:0 auto 18px;max-width:380px;border-radius:18px;
+background:rgba(195,17,43,.09);box-shadow:inset 0 1px 2px rgba(58,26,26,.08)}
+.size{border:0;background:none;border-radius:14px;padding:7px 2px 6px;cursor:pointer;color:var(--ink);opacity:.75;
+display:flex;flex-direction:column;align-items:center;gap:1px;font:600 10.5px system-ui,-apple-system,sans-serif;transition:background-color .2s,box-shadow .2s,opacity .2s}
+.size b{font-size:16px;line-height:1.1}
+.size[aria-checked="true"]{opacity:1;background:var(--paper);color:#b80f28;box-shadow:0 2px 8px rgba(58,26,26,.16),inset 0 1px 0 rgba(255,255,255,.7)}
+.size:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+@media (prefers-color-scheme:dark){.size[aria-checked="true"]{color:#ff7d8e;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}}
+/* La grille : centrée, avec la même marge des deux côtés pour les badges ✓ qui dépassent */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:8px 8px 0;margin:0 auto;max-width:540px;list-style:none}
+.grid.s3{max-width:440px}
+.grid .cell{aspect-ratio:1/1;min-height:auto}
+.grid.s3 .cell{font-size:15px}
+.grid.s5 .cell{font-size:12px;padding:6px 4px;border-radius:12px}
 .grid li{display:flex}
 .cell{font:700 14px/1.28 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff6e8;background:#b80f28;
 border:0;border-radius:14px;min-height:92px;padding:10px 8px;display:flex;align-items:center;justify-content:center;
@@ -45,7 +59,32 @@ box-shadow:0 3px 0 #7a0a1a;transition:transform .12s ease,background-color .2s e
 .cell[aria-pressed="true"]:active{box-shadow:0 1px 0 #123a22}
 .cell[aria-pressed="true"]::after{content:"";position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;
 box-shadow:0 0 0 2.5px var(--paper);
-background:#fff6e8 no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23fff6e8'/%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%231f5a37' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+background:#d9a520 no-repeat center/72% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.8l2.4 5 5.5.7-4 3.8 1 5.4L10 14.1l-4.9 2.6 1-5.4-4-3.8 5.5-.7z' fill='%23fff6e8'/%3E%3C/svg%3E");
+animation:starpop .45s cubic-bezier(.3,1.8,.45,1)}
+@keyframes starpop{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+/* petit tas de neige sur chaque case */
+.cell::before{content:"";position:absolute;left:9px;right:9px;top:-3px;height:9px;pointer-events:none;border-radius:6px 6px 0 0;
+background:linear-gradient(#fff,#fff) top/100% 4px no-repeat,radial-gradient(circle at 50% 0,#fff 5px,transparent 5.6px) 0 0/12px 9px repeat-x;
+filter:drop-shadow(0 1px 0 rgba(58,26,26,.12))}
+.grid.s5 .cell::before{left:5px;right:5px;height:7px;background-size:100% 3px,9px 7px}
+/* Guirlande lumineuse */
+.garland{display:block;width:100%;height:26px;margin:-8px 0 6px}
+.garland .b{animation:blink 1.4s ease-in-out infinite}
+.garland .b:nth-child(3n){animation-delay:.45s}.garland .b:nth-child(3n+1){animation-delay:.9s}
+/* Bouton réglages en forme de flocon */
+#tab-bingo{position:relative}
+#tab-bingo h1{padding:0 34px}
+#tab-bingo .garland{width:calc(100% - 100px);margin:-8px auto 6px}
+.gear{position:absolute;top:6px;right:6px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);cursor:pointer;z-index:2;
+display:flex;align-items:center;justify-content:center;padding:0;
+background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,246,232,.5));box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(58,26,26,.15);
+transition:transform .6s cubic-bezier(.3,1.5,.45,1)}
+.gear svg{width:24px;height:24px}
+.gear:hover,.gear:focus-visible{transform:rotate(60deg)}
+.gear:active{transform:rotate(120deg) scale(.9)}
+.gear:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (prefers-color-scheme:dark){.gear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}}
+#settings .sizes{margin:6px auto 18px}
 .cell.pop{animation:pop .28s ease}
 .cell.line,.cell.line:active{box-shadow:0 3px 0 #123a22,0 0 0 3px var(--paper),0 0 0 5.5px #d9a520}
 .cell.shine{animation:shine .9s ease}
@@ -160,8 +199,15 @@ background:var(--paper);color:var(--ink);padding:18px 18px 20px;max-width:340px;
 @keyframes popin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 
-@media (max-width:440px){.sheet{margin:8px;padding:18px 10px 22px}.grid{gap:9px}.cell{min-height:auto;aspect-ratio:4/5;padding:7px 3px;font-size:12px;line-height:1.22;border-radius:13px;overflow-wrap:anywhere}}
-@media (max-width:360px){.sheet{margin:6px;padding:16px 7px 20px}.grid{gap:7px}.cell{font-size:11.5px;padding:6px 4px}}
+@media (max-width:440px){
+.sheet{margin:8px;padding:18px 8px 22px}
+.grid{gap:9px;padding:8px 7px 0}
+.grid .cell{aspect-ratio:4/5;padding:7px 3px;font-size:12px;line-height:1.22;border-radius:13px;overflow-wrap:anywhere}
+.grid.s3 .cell{aspect-ratio:1/1;font-size:14px;padding:8px 6px;border-radius:15px}
+.grid.s5{gap:6px}
+.grid.s5 .cell{font-size:10px;line-height:1.18;padding:5px 2px;border-radius:10px}
+.grid.s5 .cell[aria-pressed="true"]::after{width:17px;height:17px;top:-5px;right:-5px}}
+@media (max-width:360px){.sheet{margin:6px;padding:16px 6px 20px}.grid{gap:7px}.grid .cell{font-size:11.5px;padding:6px 3px}.grid.s5 .cell{font-size:9.5px}}
 @media (display-mode:standalone){.sheet{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;padding:0}.bar,.msg,.install,.tabs{display:none!important}.sheet{margin:0;max-width:none}}
@@ -183,11 +229,14 @@ background:var(--paper);color:var(--ink);padding:18px 18px 20px;max-width:340px;
 <!-- ============ BINGO ============ -->
 <main class="sheet" id="tab-bingo">
 <h1>Bingo des téléfilms de Noël</h1>
-<p class="sub">Tape sur une case dès que ça arrive à l’écran.</p>
+<button class="gear" id="gear" type="button" aria-label="Réglages : taille de la grille" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#b80f28" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3 10.3l3.4-.9-.9-3.4M21 13.7l-3.4.9.9 3.4M5.5 18l.9-3.4L3 13.7M18.5 6l-.9 3.4 3.4.9"/></svg>
+</button>
+<p class="sub">Installe-toi sous le plaid et tape sur une case dès que ça arrive à l’écran ✨</p>
 <svg class="holly" width="170" height="50" aria-hidden="true"><use href="#holly"/></svg>
 <button class="pill red install" id="install" type="button">📲 Installer l’app sur le téléphone</button>
 <ul class="grid" id="grid"></ul>
-<div class="bar"><span class="count" id="count">0 / 16</span><button class="pill" id="reset" type="button">Nouvelle grille</button></div>
+<div class="bar"><span class="count" id="count">0 / 16</span><button class="pill" id="reset" type="button">🎲 Nouvelle grille</button></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 </main>
 
@@ -231,9 +280,15 @@ background:var(--paper);color:var(--ink);padding:18px 18px 20px;max-width:340px;
 </div>
 </nav>
 
+<dialog id="settings" aria-labelledby="settingsT">
+<h2 id="settingsT">❄️ Taille de la grille</h2>
+<p>Plus la grille est grande, plus la partie dure longtemps.</p>
+<div class="sizes" id="sizes" role="radiogroup" aria-label="Taille de la grille"></div>
+<div class="actions"><button class="pill" id="settingsClose" type="button">C’est bon</button></div>
+</dialog>
 <dialog id="confirm">
-<h2>Nouvelle grille ?</h2>
-<p>Les cases cochées seront effacées et 16 nouvelles situations seront tirées au sort.</p>
+<h2 id="confirmT">Nouvelle grille ?</h2>
+<p id="confirmP">Les cases cochées seront effacées et de nouvelles situations seront tirées au sort.</p>
 <div class="actions"><button class="pill ghost" id="cancel" type="button">Annuler</button><button class="pill" id="ok" type="button">C’est parti</button></div>
 </dialog>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winT" hidden>
@@ -297,7 +352,7 @@ function snow(ms){if(REDUCED)return;snowUntil=Math.max(snowUntil,performance.now
 function star(x,y,s){ctx.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,r=i%2?s*.35:s;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.closePath();ctx.fill()}
 function tick(now){
  fit();var W=innerWidth,H=innerHeight;ctx.clearRect(0,0,W,H);
- if((snowUntil>now&&Math.random()<.75)||(ambient&&Math.random()<.22))
+ if((snowUntil>now&&Math.random()<.75)||(ambient&&Math.random()<(current==="noel"?.22:.05)))
   parts.push({k:"s",x:Math.random()*W,y:-8,vy:.8+Math.random()*1.4,s:1.6+Math.random()*2.8,ph:Math.random()*6.3,life:0});
  if(sl){
   var t=(now-sl.t0)/sl.dur;
@@ -349,7 +404,7 @@ function show(name){
  var order=["bingo","quiz","noel"];
  order.forEach(function(n){document.getElementById("tab-"+n).hidden=n!==name});
  document.getElementById("tabInd").style.transform="translateX("+(order.indexOf(name)*100)+"%)";
- ambient=name==="noel"&&!REDUCED;if(ambient)run();
+ ambient=!REDUCED;if(ambient)run();
  if(name==="noel")tickCountdown();
  window.scrollTo(0,0);
 }
@@ -417,17 +472,35 @@ var POOL=[
 "Une grande déclaration en public",
 "Le méchant de l’histoire vient de la grande ville",
 "Quelqu’un tombe dans la neige et éclate de rire"];
-var SIZE=16,COLS=4,ROWS=SIZE/COLS,KEY="bingo-noel-v3";
-var grid=document.getElementById("grid"),countEl=document.getElementById("count"),msg=document.getElementById("msg");
+// Tailles de grille proposées (la 4×4 est celle par défaut)
+var SIZES={"3x3":{c:3,r:3,name:"Petite"},"4x4":{c:4,r:4,name:"Classique"},"4x6":{c:4,r:6,name:"Originale"},"5x5":{c:5,r:5,name:"Grande"}};
+var DEFAULT="4x4",KEY="bingo-noel-v4",SIZE=16,COLS=4,ROWS=4;
+var grid=document.getElementById("grid"),countEl=document.getElementById("count"),msg=document.getElementById("msg"),sizesEl=document.getElementById("sizes");
 var state=null,lastLines=0,lastRows=0,lastCols=0,lastFull=false;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function draw(){return {cells:shuffle(POOL.map(function(_,i){return i})).slice(0,SIZE),on:[]}}
-function valid(s){return s&&Array.isArray(s.cells)&&s.cells.length===SIZE&&s.cells.every(function(c){return typeof c==="number"&&c>=0&&c<POOL.length})&&Array.isArray(s.on)}
+function dims(size){var d=SIZES[size]||SIZES[DEFAULT];COLS=d.c;ROWS=d.r;SIZE=d.c*d.r}
+function draw(size){dims(size);return {size:SIZES[size]?size:DEFAULT,cells:shuffle(POOL.map(function(_,i){return i})).slice(0,SIZE),on:[]}}
+function valid(s){if(!s||!SIZES[s.size])return false;var d=SIZES[s.size];
+ return Array.isArray(s.cells)&&s.cells.length===d.c*d.r&&s.cells.every(function(c){return typeof c==="number"&&c>=0&&c<POOL.length})&&Array.isArray(s.on)}
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(valid(s))state=s}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-if(!state){state=draw();save()}
+if(!state){state=draw(DEFAULT);save()}
+dims(state.size);
 function isOn(i){return state.on.indexOf(i)>-1}
+function buildSizes(){
+ sizesEl.textContent="";
+ Object.keys(SIZES).forEach(function(k){
+  var b=document.createElement("button"),d=SIZES[k];b.type="button";b.className="size";b.setAttribute("role","radio");
+  b.setAttribute("aria-checked",k===state.size);b.innerHTML="<b>"+d.c+"×"+d.r+"</b><small>"+d.name+"</small>";
+  b.onclick=function(){settings.close();if(k===state.size)return;setTimeout(function(){ask(function(){newGrid(k)},k)},120)};
+  sizesEl.appendChild(b);
+ });
+}
 function build(){
+ dims(state.size);
+ grid.className="grid s"+COLS+(ROWS!==COLS?" tall":"");
+ grid.style.gridTemplateColumns="repeat("+COLS+",minmax(0,1fr))";
+ buildSizes();
  grid.textContent="";
  state.cells.forEach(function(p,i){
   var li=document.createElement("li"),b=document.createElement("button");
@@ -445,13 +518,13 @@ function render(fromTap){
  for(r=0;r<ROWS;r++){ok=true;for(c=0;c<COLS;c++)if(!isOn(r*COLS+c))ok=false;if(ok){rows++;for(c=0;c<COLS;c++)inLine[r*COLS+c]=1}}
  for(c=0;c<COLS;c++){ok=true;for(r=0;r<ROWS;r++)if(!isOn(r*COLS+c))ok=false;if(ok){cols++;for(r=0;r<ROWS;r++)inLine[r*COLS+c]=1}}
  // les deux diagonales (grille carrée)
- var diags=0,d1=true,d2=true;
- for(r=0;r<ROWS;r++){if(!isOn(r*COLS+r))d1=false;if(!isOn(r*COLS+(COLS-1-r)))d2=false}
+ var diags=0,d1=ROWS===COLS,d2=ROWS===COLS;
+ if(d1)for(r=0;r<ROWS;r++){if(!isOn(r*COLS+r))d1=false;if(!isOn(r*COLS+(COLS-1-r)))d2=false}
  if(d1){diags++;for(r=0;r<ROWS;r++)inLine[r*COLS+r]=1}
  if(d2){diags++;for(r=0;r<ROWS;r++)inLine[r*COLS+(COLS-1-r)]=1}
  Array.prototype.forEach.call(grid.children,function(li,i){var b=li.firstChild,was=b.classList.contains("line");
   b.setAttribute("aria-pressed",isOn(i));b.classList.toggle("line",!!inLine[i]);if(inLine[i]&&!was)newLine.push(b)});
- countEl.textContent=n+" / "+SIZE;
+ countEl.textContent="🎁 "+n+" / "+SIZE;
  var lines=rows+cols+diags,full=n===SIZE;
  msg.textContent=full?"Grille complète ! Tu as tout vu. 🎄":
   lines>1?"Bingo ! "+lines+" alignements complets.":rows?"Bingo ! Une ligne complète.":cols?"Bingo ! Une colonne complète.":diags?"Bingo ! Une diagonale complète.":"";
@@ -467,16 +540,26 @@ function render(fromTap){
 }
 function bigWin(){
  confetti(200);sleigh();snow(8000);buzz([60,60,60,60,200]);toast("🎄 Grille complète ! 🎄",3200);
- setTimeout(function(){winCard({emoji:"🎅",title:"Grille complète !",text:"Tu as repéré les 16 clichés. Ho ho ho, joyeux Noël !",go:"Nouvelle grille",action:newGrid})},1400);
+ setTimeout(function(){winCard({emoji:"🎅",title:"Grille complète !",text:"Tu as repéré les "+SIZE+" clichés. Ho ho ho, joyeux Noël !",go:"Nouvelle grille",action:function(){newGrid(state.size)}})},1400);
 }
-var dlg=document.getElementById("confirm");
-function newGrid(){state=draw();save();lastLines=lastRows=lastCols=0;lastFull=false;build();render(false);window.scrollTo({top:0,behavior:"smooth"})}
-document.getElementById("reset").onclick=function(){
- if(!state.on.length){newGrid();return}
- if(dlg.showModal)dlg.showModal();else if(confirm("Nouvelle grille ? Les cases cochées seront effacées."))newGrid();
-};
+var dlg=document.getElementById("confirm"),dlgAction=null;
+function newGrid(size){state=draw(size||state.size);save();lastLines=lastRows=lastCols=0;lastFull=false;build();render(false);window.scrollTo({top:0,behavior:"smooth"})}
+// Demande confirmation seulement si des cases sont déjà cochées
+function ask(action,size){
+ if(!state.on.length){action();return}
+ var d=SIZES[size||state.size];
+ document.getElementById("confirmT").textContent=size?"Passer en "+d.c+"×"+d.r+" ?":"Nouvelle grille ?";
+ document.getElementById("confirmP").textContent="Les cases cochées seront effacées et "+(d.c*d.r)+" nouvelles situations seront tirées au sort.";
+ dlgAction=action;
+ if(dlg.showModal)dlg.showModal();else if(confirm("Les cases cochées seront effacées."))action();
+}
+document.getElementById("reset").onclick=function(){ask(function(){newGrid(state.size)})};
+var settings=document.getElementById("settings");
+document.getElementById("gear").onclick=function(){buildSizes();if(settings.showModal)settings.showModal()};
+document.getElementById("settingsClose").onclick=function(){settings.close()};
+settings.addEventListener("click",function(e){if(e.target===settings)settings.close()});
 document.getElementById("cancel").onclick=function(){dlg.close()};
-document.getElementById("ok").onclick=function(){dlg.close();newGrid()};
+document.getElementById("ok").onclick=function(){dlg.close();if(dlgAction)dlgAction()};
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 
 /* =================== QUIZ =================== */
@@ -576,6 +659,16 @@ installBtn.onclick=function(){if(!deferred)return;deferred.prompt();deferred.use
 window.addEventListener("appinstalled",function(){installBtn.classList.remove("show")});
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 
+/* Guirlande lumineuse en haut de chaque onglet */
+(function(){
+ var cols=["#e0364d","#d9a520","#2e9b5a","#3a8fd9","#f5ecd6"],s='<path d="M0 4 Q75 22 150 4 Q225 22 300 4" fill="none" stroke="#2f4a2f" stroke-width="1.4"/>';
+ for(var i=0;i<13;i++){var x=11+i*23,u=(x%150)/150,y=4+36*u*(1-u);
+  s+='<g class="b"><rect x="'+(x-2)+'" y="'+(y-1)+'" width="4" height="3.5" rx="1" fill="#55604f"/><ellipse cx="'+x+'" cy="'+(y+7)+'" rx="3.8" ry="5.2" fill="'+cols[i%5]+'"/><ellipse cx="'+(x-1.2)+'" cy="'+(y+5)+'" rx="1" ry="1.6" fill="#fff" opacity=".55"/></g>'}
+ Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(sh){
+  var w=document.createElement("div");w.innerHTML='<svg class="garland" viewBox="0 0 300 28" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+s+'</svg>';
+  sh.insertBefore(w.firstChild,sh.firstChild);
+ });
+})();
 build();render(false);show("bingo");
 </script>
 </body>
