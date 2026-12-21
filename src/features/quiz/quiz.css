@@ -1,0 +1,33 @@
+.qhead { display: flex; justify-content: space-between; font: 600 14px system-ui, sans-serif; margin: 4px 0 10px; }
+.qhead span { background: rgba(195, 17, 43, .08); padding: 5px 11px; border-radius: 99px; }
+.qhead .score { color: var(--green); background: rgba(31, 90, 55, .1); }
+.qbar { height: 8px; border-radius: 99px; background: rgba(195, 17, 43, .15); overflow: hidden; margin-bottom: 16px; }
+.qbar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(135deg, #b80f28 0 8px, #e8606f 8px 16px); transition: width .4s ease; }
+.question { font-size: 22px; line-height: 1.3; text-align: center; margin: 4px 4px 20px; min-height: 2.6em; }
+
+.choices { display: grid; gap: 12px; }
+.choices .choice { width: 100%; }
+.choice {
+  font: 700 16px/1.25 var(--ui-font); color: #fff6e8; background: #b80f28; border: 0;
+  border-radius: 16px; min-height: 54px; padding: 15px 46px 15px 18px; text-align: left; cursor: pointer; position: relative; box-shadow: 0 3px 0 #7a0a1a;
+  transition: transform .12s ease, background-color .2s ease, opacity .2s, box-shadow .12s;
+}
+.choice:active { transform: translateY(2px); box-shadow: 0 1px 0 #7a0a1a; }
+.choice.good { background: #1f5a37; box-shadow: 0 3px 0 #123a22; }
+.choice.bad { background: #5a0a16; box-shadow: 0 3px 0 #33050c; animation: shake .4s ease; }
+.choice.dim { opacity: .45; }
+.choice.good::after, .choice.bad::after {
+  position: absolute; right: 13px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%;
+  background: #fff6e8; display: flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.choice.good::after { content: "✓"; color: #1f5a37; }
+.choice.bad::after { content: "✗"; color: #5a0a16; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.explain { font-style: italic; text-align: center; margin: 18px 6px 0; min-height: 1.3em; font-size: 15.5px; line-height: 1.4; }
+.qnext { display: flex; justify-content: center; margin-top: 16px; min-height: 48px; }
+
+.qend { text-align: center; }
+.qend .big { font-size: 64px; line-height: 1; margin: 6px 0; }
+.qend .pts { font-size: 44px; color: var(--red); font-weight: 700; margin: 0; }
+.qend p { font-style: italic; margin: 6px 0 18px; }

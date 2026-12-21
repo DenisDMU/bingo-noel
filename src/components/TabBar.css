@@ -1,0 +1,40 @@
+/* Barre d'onglets flottante façon verre (« glass ») */
+.tabs {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); transform: translateX(-50%); z-index: 6;
+  width: min(420px, calc(100% - 28px)); border-radius: 30px; padding: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 250, 240, .32));
+  -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25), 0 10px 30px rgba(58, 26, 26, .22), 0 2px 6px rgba(58, 26, 26, .12);
+}
+.tabs-in { position: relative; display: flex; }
+.tab-ind {
+  position: absolute; top: 0; bottom: 0; left: 0; border-radius: 24px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .35));
+  border: 1px solid rgba(255, 255, 255, .85); box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(195, 17, 43, .22);
+  transition: transform .5s cubic-bezier(.3, 1.45, .45, 1);
+}
+.tab {
+  position: relative; flex: 1; height: calc(var(--nav) - 12px); border: 0; background: none; cursor: pointer; color: var(--ink); opacity: .7; border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: 600 11.5px system-ui, -apple-system, sans-serif; transition: color .2s, opacity .2s;
+}
+.tab .ic { font-size: 21px; line-height: 1; transition: transform .35s cubic-bezier(.3, 1.6, .45, 1); }
+.tab[aria-selected="true"] { opacity: 1; color: #b80f28; }
+.tab[aria-selected="true"] .ic { transform: scale(1.15) translateY(-1px); }
+.tab:active .ic { transform: scale(.9); }
+.tab:focus-visible { outline: 2px solid #b80f28; outline-offset: -3px; }
+
+@media (prefers-color-scheme: dark) {
+  .tabs {
+    background: linear-gradient(180deg, rgba(90, 40, 44, .55), rgba(42, 18, 20, .42)); border-color: rgba(255, 255, 255, .16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .45);
+  }
+  .tab-ind {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07)); border-color: rgba(255, 255, 255, .25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px rgba(0, 0, 0, .3);
+  }
+  .tab[aria-selected="true"] { color: #ff7d8e; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tabs { background: var(--paper); } }
+@media print { .tabs { display: none !important; } }

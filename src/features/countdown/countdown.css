@@ -1,0 +1,15 @@
+.cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 18px; }
+.cd div { background: #b80f28; color: #fff6e8; border-radius: 16px; padding: 16px 2px 12px; text-align: center; box-shadow: 0 3px 0 #7a0a1a; }
+.cd div:first-child { background: #1f5a37; box-shadow: 0 3px 0 #123a22; }
+.cd b { display: block; font-size: clamp(30px, 10vw, 44px); line-height: 1; font-variant-numeric: tabular-nums; }
+.cd .flip { display: block; overflow: hidden; font-style: normal; }
+.cd span { font: 600 11.5px system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+.cdmsg { text-align: center; font-size: 19px; color: var(--red); font-weight: 700; margin: 0 0 6px; min-height: 1.3em; }
+.cdsub { text-align: center; font-style: italic; margin: 0 0 18px; }
+
+.tree { display: block; margin: 4px auto 8px; }
+.tree .bulb { animation: blink 1.6s ease-in-out infinite; }
+.tree .bulb:nth-of-type(2n) { animation-delay: .5s; }
+.tree .bulb:nth-of-type(3n) { animation-delay: 1s; }
+.tree .star { transform-origin: 60px 16px; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.15) rotate(8deg); } }
