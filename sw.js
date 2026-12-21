@@ -1,6 +1,6 @@
 // Met l'app en cache pour qu'elle marche hors ligne.
 // Change VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = "bingo-noel-v3";
+const VERSION = "bingo-noel-v4";
 const ASSETS = [
   "./",
   "./index.html",

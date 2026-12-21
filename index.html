@@ -33,7 +33,7 @@ h1{margin:0;text-align:center;font-size:clamp(28px,8vw,40px);line-height:1.05;co
 .holly{display:block;margin:10px auto 14px}
 
 /* Bingo */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:4px 2px 0;margin:0;list-style:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:4px 2px 0;margin:0;list-style:none}
 .grid li{display:flex}
 .cell{font:700 14px/1.28 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff6e8;background:#b80f28;
 border:0;border-radius:14px;min-height:92px;padding:10px 8px;display:flex;align-items:center;justify-content:center;
@@ -160,8 +160,8 @@ background:var(--paper);color:var(--ink);padding:18px 18px 20px;max-width:340px;
 @keyframes popin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 
-@media (max-width:440px){.sheet{margin:8px;padding:18px 12px 22px}.grid{gap:10px}.cell{padding:10px 7px;font-size:13.5px}}
-@media (max-width:360px){.cell{font-size:12.5px;min-height:84px;padding:8px 5px}}
+@media (max-width:440px){.sheet{margin:8px;padding:18px 10px 22px}.grid{gap:9px}.cell{min-height:auto;aspect-ratio:4/5;padding:7px 3px;font-size:12px;line-height:1.22;border-radius:13px;overflow-wrap:anywhere}}
+@media (max-width:360px){.sheet{margin:6px;padding:16px 7px 20px}.grid{gap:7px}.cell{font-size:11.5px;padding:6px 4px}}
 @media (display-mode:standalone){.sheet{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;padding:0}.bar,.msg,.install,.tabs{display:none!important}.sheet{margin:0;max-width:none}}
@@ -187,7 +187,7 @@ background:var(--paper);color:var(--ink);padding:18px 18px 20px;max-width:340px;
 <svg class="holly" width="170" height="50" aria-hidden="true"><use href="#holly"/></svg>
 <button class="pill red install" id="install" type="button">📲 Installer l’app sur le téléphone</button>
 <ul class="grid" id="grid"></ul>
-<div class="bar"><span class="count" id="count">0 / 24</span><button class="pill" id="reset" type="button">Nouvelle grille</button></div>
+<div class="bar"><span class="count" id="count">0 / 16</span><button class="pill" id="reset" type="button">Nouvelle grille</button></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 </main>
 
@@ -233,7 +233,7 @@ background:var(--paper);color:var(--ink);padding:18px 18px 20px;max-width:340px;
 
 <dialog id="confirm">
 <h2>Nouvelle grille ?</h2>
-<p>Les cases cochées seront effacées et 24 nouvelles situations seront tirées au sort.</p>
+<p>Les cases cochées seront effacées et 16 nouvelles situations seront tirées au sort.</p>
 <div class="actions"><button class="pill ghost" id="cancel" type="button">Annuler</button><button class="pill" id="ok" type="button">C’est parti</button></div>
 </dialog>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winT" hidden>
@@ -417,9 +417,9 @@ var POOL=[
 "Une grande déclaration en public",
 "Le méchant de l’histoire vient de la grande ville",
 "Quelqu’un tombe dans la neige et éclate de rire"];
-var SIZE=24,COLS=3,ROWS=SIZE/COLS,KEY="bingo-noel-v2";
+var SIZE=16,COLS=4,ROWS=SIZE/COLS,KEY="bingo-noel-v3";
 var grid=document.getElementById("grid"),countEl=document.getElementById("count"),msg=document.getElementById("msg");
-var state=null,lastLines=0,lastRows=0,lastFull=false;
+var state=null,lastLines=0,lastRows=0,lastCols=0,lastFull=false;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function draw(){return {cells:shuffle(POOL.map(function(_,i){return i})).slice(0,SIZE),on:[]}}
 function valid(s){return s&&Array.isArray(s.cells)&&s.cells.length===SIZE&&s.cells.every(function(c){return typeof c==="number"&&c>=0&&c<POOL.length})&&Array.isArray(s.on)}
@@ -444,29 +444,33 @@ function render(fromTap){
  var n=state.on.length,inLine={},newLine=[],rows=0,cols=0,r,c,ok;
  for(r=0;r<ROWS;r++){ok=true;for(c=0;c<COLS;c++)if(!isOn(r*COLS+c))ok=false;if(ok){rows++;for(c=0;c<COLS;c++)inLine[r*COLS+c]=1}}
  for(c=0;c<COLS;c++){ok=true;for(r=0;r<ROWS;r++)if(!isOn(r*COLS+c))ok=false;if(ok){cols++;for(r=0;r<ROWS;r++)inLine[r*COLS+c]=1}}
+ // les deux diagonales (grille carrée)
+ var diags=0,d1=true,d2=true;
+ for(r=0;r<ROWS;r++){if(!isOn(r*COLS+r))d1=false;if(!isOn(r*COLS+(COLS-1-r)))d2=false}
+ if(d1){diags++;for(r=0;r<ROWS;r++)inLine[r*COLS+r]=1}
+ if(d2){diags++;for(r=0;r<ROWS;r++)inLine[r*COLS+(COLS-1-r)]=1}
  Array.prototype.forEach.call(grid.children,function(li,i){var b=li.firstChild,was=b.classList.contains("line");
   b.setAttribute("aria-pressed",isOn(i));b.classList.toggle("line",!!inLine[i]);if(inLine[i]&&!was)newLine.push(b)});
  countEl.textContent=n+" / "+SIZE;
- var lines=rows+cols,full=n===SIZE;
+ var lines=rows+cols+diags,full=n===SIZE;
  msg.textContent=full?"Grille complète ! Tu as tout vu. 🎄":
-  lines>1?"Bingo ! "+lines+" alignements complets.":rows?"Bingo ! Une ligne complète.":cols?"Bingo ! Une colonne complète.":"";
+  lines>1?"Bingo ! "+lines+" alignements complets.":rows?"Bingo ! Une ligne complète.":cols?"Bingo ! Une colonne complète.":diags?"Bingo ! Une diagonale complète.":"";
  if(fromTap){
   newLine.forEach(function(b,k){setTimeout(function(){b.classList.remove("shine");void b.offsetWidth;b.classList.add("shine")},k*70)});
   if(full&&!lastFull)bigWin();
   else if(lines>lastLines){
-   var cnt=lines-lastLines;
-   toast(cnt>1?"🎉 Double bingo !":rows>lastRows?"🎉 Bingo ! Ligne complète":"🎉 Bingo ! Colonne complète");
+   toast(lines-lastLines>1?"🎉 Double bingo !":rows>lastRows?"🎉 Bingo ! Ligne complète":cols>lastCols?"🎉 Bingo ! Colonne complète":"🎉 Bingo ! Diagonale complète");
    confetti(90);sleigh();buzz([40,50,90]);
   }
  }
- lastLines=lines;lastRows=rows;lastFull=full;
+ lastLines=lines;lastRows=rows;lastCols=cols;lastFull=full;
 }
 function bigWin(){
  confetti(200);sleigh();snow(8000);buzz([60,60,60,60,200]);toast("🎄 Grille complète ! 🎄",3200);
- setTimeout(function(){winCard({emoji:"🎅",title:"Grille complète !",text:"Tu as repéré les 24 clichés. Ho ho ho, joyeux Noël !",go:"Nouvelle grille",action:newGrid})},1400);
+ setTimeout(function(){winCard({emoji:"🎅",title:"Grille complète !",text:"Tu as repéré les 16 clichés. Ho ho ho, joyeux Noël !",go:"Nouvelle grille",action:newGrid})},1400);
 }
 var dlg=document.getElementById("confirm");
-function newGrid(){state=draw();save();lastLines=lastRows=0;lastFull=false;build();render(false);window.scrollTo({top:0,behavior:"smooth"})}
+function newGrid(){state=draw();save();lastLines=lastRows=lastCols=0;lastFull=false;build();render(false);window.scrollTo({top:0,behavior:"smooth"})}
 document.getElementById("reset").onclick=function(){
  if(!state.on.length){newGrid();return}
  if(dlg.showModal)dlg.showModal();else if(confirm("Nouvelle grille ? Les cases cochées seront effacées."))newGrid();
