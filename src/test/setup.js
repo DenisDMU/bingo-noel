@@ -1,7 +1,10 @@
 // Préparation des tests de composants (Vitest + jsdom + Testing Library).
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
+
+// Les animations (Motion) peuvent dépasser 1 s quand tous les tests tournent en parallèle sur la CI.
+configure({ asyncUtilTimeout: 4000 });
 
 afterEach(() => {
   cleanup();

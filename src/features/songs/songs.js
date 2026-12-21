@@ -14,12 +14,7 @@ function searchQuery(song) {
   return `${song.title} ${song.lang === "fr" ? "chant de Noël" : "Christmas carol"}`;
 }
 
-/** Liens de recherche : toujours valides, sans dépendre d'une vidéo ou d'un site précis. */
-export function listenLinks(song) {
-  const query = searchQuery(song);
-  return {
-    youtube: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`,
-    spotify: `https://open.spotify.com/search/${encodeURIComponent(query)}`,
-    lyrics: `https://www.google.com/search?q=${encodeURIComponent(`paroles ${query}`)}`,
-  };
+/** Seul lien qui sort de l'app : écouter la vraie chanson (recherche YouTube, toujours valide). */
+export function listenLink(song) {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery(song))}`;
 }

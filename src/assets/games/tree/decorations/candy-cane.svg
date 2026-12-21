@@ -1,0 +1,26 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="deco/candy-cane">
+<g id="candy-cane">
+<path id="Vector" d="M43 135V55C43 34 60 17 81 17C102 17 119 34 119 55V70C119 77 113 83 106 83C99 83 93 77 93 70V55C93 48 88 43 81 43C74 43 69 48 69 55V135C69 142 63 147 56 147C49 147 43 142 43 135Z" fill="#FFF8F2"/>
+<g id="Clip path group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="43" y="17" width="76" height="130">
+<g id="cane-clip">
+<path id="Vector_2" d="M43 135V55C43 34 60 17 81 17C102 17 119 34 119 55V70C119 77 113 83 106 83C99 83 93 77 93 70V55C93 48 88 43 81 43C74 43 69 48 69 55V135C69 142 63 147 56 147C49 147 43 142 43 135Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="red-stripes">
+<path id="Vector_3" d="M39 122L73 138V154L39 138V122Z" fill="#E9444D"/>
+<path id="Vector_4" d="M39 90L73 106V122L39 106V90Z" fill="#E9444D"/>
+<path id="Vector_5" d="M39 58L73 74V90L39 74V58Z" fill="#E9444D"/>
+<path id="Vector_6" d="M44 30L75 47L69 60L36 45L44 30Z" fill="#E9444D"/>
+<path id="Vector_7" d="M71 12H87L84 45L70 46L71 12Z" fill="#E9444D"/>
+<path id="Vector_8" d="M106 23L120 36L96 57L87 45L106 23Z" fill="#E9444D"/>
+<path id="Vector_9" d="M90 62L123 50V67L91 79L90 62Z" fill="#E9444D"/>
+</g>
+</g>
+</g>
+<path id="Vector_10" d="M43 135V55C43 34 60 17 81 17C102 17 119 34 119 55V70C119 77 113 83 106 83C99 83 93 77 93 70V55C93 48 88 43 81 43C74 43 69 48 69 55V135C69 142 63 147 56 147C49 147 43 142 43 135Z" stroke-width="2.5" stroke-linejoin="round" stroke="#CD343E"/>
+</g>
+</g>
+</svg>

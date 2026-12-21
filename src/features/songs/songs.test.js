@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SONGS } from "../../data/songs.js";
 import { frequency, melodyDuration, parseMelody } from "./musicBox.js";
-import { filterSongs, listenLinks } from "./songs.js";
+import { filterSongs, listenLink } from "./songs.js";
 
 describe("chants", () => {
   it("a des chants en français et en anglais, sans doublon", () => {
@@ -17,16 +17,20 @@ describe("chants", () => {
     }
   });
 
+  it("donne quelque chose à lire dans l'app pour chaque chanson : paroles ou histoire", () => {
+    for (const song of SONGS) expect(Boolean(song.lyrics || song.story), song.title).toBe(true);
+  });
+
   it("cherche le titre et l'interprète pour une chanson moderne", () => {
-    const links = listenLinks({ title: "Last Christmas", artist: "Wham!", year: 1984, lang: "en" });
-    expect(links.youtube).toBe("https://www.youtube.com/results?search_query=Last%20Christmas%20Wham!");
-    expect(links.spotify).toBe("https://open.spotify.com/search/Last%20Christmas%20Wham!");
-    expect(links.lyrics).toBe("https://www.google.com/search?q=paroles%20Last%20Christmas%20Wham!");
+    expect(listenLink({ title: "Last Christmas", artist: "Wham!", year: 1984, lang: "en" })).toBe(
+      "https://www.youtube.com/results?search_query=Last%20Christmas%20Wham!",
+    );
   });
 
   it("cherche « chant de Noël » pour un chant ancien", () => {
-    const links = listenLinks({ title: "Douce nuit", artist: "Franz Gruber", year: 1818, lang: "fr" });
-    expect(links.youtube).toContain("Douce%20nuit%20chant%20de%20No%C3%ABl");
+    expect(listenLink({ title: "Douce nuit", artist: "Franz Gruber", year: 1818, lang: "fr" })).toContain(
+      "Douce%20nuit%20chant%20de%20No%C3%ABl",
+    );
   });
 });
 

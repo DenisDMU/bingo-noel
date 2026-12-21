@@ -78,7 +78,7 @@ describe("<BingoPage />", () => {
     seedGrid();
     const { user } = renderWithFx(<BingoPage />);
     await user.click(screen.getByRole("button", { name: "Réglages : taille de la grille" }));
-    await user.click(screen.getByRole("radio", { name: /5×5/ }));
+    await user.click(await screen.findByRole("radio", { name: /5×5/ }));
     await waitFor(() => expect(screen.getAllByRole("listitem")).toHaveLength(25));
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)).size).toBe("5x5");
   });

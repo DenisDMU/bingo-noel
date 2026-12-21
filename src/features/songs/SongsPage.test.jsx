@@ -38,17 +38,16 @@ describe("<SongsPage />", () => {
     expect(within(page).getByRole("button", { name: "▶ Jouer la mélodie" })).toBeInTheDocument();
   });
 
-  it("renvoie vers les paroles et l'écoute pour une chanson protégée", async () => {
+  it("raconte l'histoire d'une chanson protégée, avec un seul lien pour l'écouter", async () => {
     const { user } = renderWithFx(<SongsPage />);
     const page = await openSong(user, "All I Want for Christmas Is You");
 
-    expect(within(page).getByText(/protégées par le droit d’auteur/)).toBeInTheDocument();
+    expect(within(page).getByRole("heading", { name: "📜 L’histoire de la chanson" })).toBeInTheDocument();
+    expect(within(page).getByText(/Walter Afanasieff/)).toBeInTheDocument();
     expect(within(page).queryByRole("button", { name: /Jouer/ })).not.toBeInTheDocument();
-    expect(within(page).getByRole("link", { name: "📖 Paroles" })).toHaveAttribute(
-      "href",
-      expect.stringContaining("google.com/search?q=paroles%20All%20I%20Want%20for%20Christmas%20Is%20You%20Mariah%20Carey"),
-    );
-    expect(within(page).getByRole("link", { name: "▶ YouTube" })).toHaveAttribute("target", "_blank");
+    const links = within(page).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", expect.stringContaining("youtube.com/results?search_query=All%20I%20Want"));
   });
 
   it("revient à la liste avec le bouton retour", async () => {

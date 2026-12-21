@@ -16,6 +16,7 @@ describe("<App />", () => {
     const pages = {
       bingo: document.getElementById("tab-bingo"),
       quiz: document.getElementById("tab-quiz"),
+      jeux: document.getElementById("tab-jeux"),
       chants: document.getElementById("tab-chants"),
       noel: document.getElementById("tab-noel"),
     };
@@ -25,8 +26,9 @@ describe("<App />", () => {
 
     for (const [name, id] of [
       ["Quiz", "quiz"],
+      ["Jeux", "jeux"],
       ["Chants", "chants"],
-      ["Jusqu’à Noël", "noel"],
+      ["Noël", "noel"],
       ["Bingo", "bingo"],
     ]) {
       await user.click(screen.getByRole("tab", { name: new RegExp(name) }));

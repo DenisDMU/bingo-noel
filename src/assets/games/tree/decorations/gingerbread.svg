@@ -1,0 +1,21 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="deco/gingerbread">
+<g id="ornament-loop">
+<path id="Vector" d="M89 19C89 25.6274 84.9706 31 80 31C75.0294 31 71 25.6274 71 19C71 12.3726 75.0294 7 80 7C84.9706 7 89 12.3726 89 19Z" stroke-width="4" stroke="#C58A37"/>
+</g>
+<g id="gingerbread-cookie">
+<path id="Vector_2" d="M80 26C64 26 54 37 54 50C54 57 57 63 62 67L38 55C29 50 20 54 17 62C14 70 18 77 26 81L52 95L44 124C41 135 47 144 57 145C65 146 71 141 74 133L80 115L86 133C89 141 95 146 103 145C113 144 119 135 116 124L108 95L134 81C142 77 146 70 143 62C140 54 131 50 122 55L98 67C103 63 106 57 106 50C106 37 96 26 80 26Z" fill="#C98545" stroke-width="3" stroke-linejoin="round" stroke="#A96531"/>
+</g>
+<g id="white-icing">
+<path id="Vector_3" d="M64 39C72 32 88 32 96 39" stroke-width="4" stroke-linecap="round" stroke="#FFF8E9"/>
+<path id="Vector_4" d="M70 52C71.6569 52 73 50.6569 73 49C73 47.3431 71.6569 46 70 46C68.3431 46 67 47.3431 67 49C67 50.6569 68.3431 52 70 52Z" fill="#FFF8E9"/>
+<path id="Vector_5" d="M90 52C91.6569 52 93 50.6569 93 49C93 47.3431 91.6569 46 90 46C88.3431 46 87 47.3431 87 49C87 50.6569 88.3431 52 90 52Z" fill="#FFF8E9"/>
+<path id="Vector_6" d="M71 58C75 65 85 65 89 58" stroke-width="3.5" stroke-linecap="round" stroke="#FFF8E9"/>
+<path id="Vector_7" d="M33 61C29 64 34 67 31 71C30 73 29 74 29 75M127 61C131 64 126 67 129 71C130 73 131 74 131 75M49 128C53 125 55 132 59 130C63 128 64 133 68 132M92 132C96 133 97 128 101 130C105 132 107 125 111 128" stroke-width="4" stroke-linecap="round" stroke="#FFF8E9"/>
+</g>
+<g id="red-buttons">
+<path id="Vector_8" d="M80 86C82.7614 86 85 83.7614 85 81C85 78.2386 82.7614 76 80 76C77.2386 76 75 78.2386 75 81C75 83.7614 77.2386 86 80 86Z" fill="#D63F37" stroke-width="1.5" stroke="#B92D28"/>
+<path id="Vector_9" d="M80 103C82.7614 103 85 100.761 85 98C85 95.2386 82.7614 93 80 93C77.2386 93 75 95.2386 75 98C75 100.761 77.2386 103 80 103Z" fill="#D63F37" stroke-width="1.5" stroke="#B92D28"/>
+</g>
+</g>
+</svg>

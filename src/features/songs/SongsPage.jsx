@@ -68,6 +68,7 @@ export function SongsPage({ hidden }) {
                 <span className="song-badges" aria-hidden="true">
                   {song.tune && <i>♪</i>}
                   {song.lyrics && <i>📖</i>}
+                  {song.story && !song.lyrics && <i>📜</i>}
                   <span className="chev">›</span>
                 </span>
               </button>
@@ -75,7 +76,7 @@ export function SongsPage({ hidden }) {
           ))}
         </AnimatePresence>
       </ul>
-      <p className="songs-note">♪ mélodie à écouter dans l’app · 📖 paroles dans l’app</p>
+      <p className="songs-note">♪ mélodie jouée par l’app · 📖 paroles · 📜 histoire de la chanson</p>
 
       <SongDetail song={open} onClose={close} />
     </Sheet>

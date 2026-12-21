@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { playMelody } from "./musicBox.js";
-import { listenLinks } from "./songs.js";
+import { listenLink } from "./songs.js";
 
 /** Notes de musique qui s'envolent pendant la lecture. */
 function FloatingNotes() {
@@ -21,7 +21,7 @@ function FloatingNotes() {
   );
 }
 
-/** Page complète d'une chanson : lecture, paroles et liens d'écoute. */
+/** Page complète d'une chanson : mélodie, paroles ou histoire, et lien pour écouter la vraie version. */
 export function SongDetail({ song, onClose }) {
   const [playing, setPlaying] = useState(false);
   const stopRef = useRef(null);
@@ -65,8 +65,6 @@ export function SongDetail({ song, onClose }) {
     });
     setPlaying(true);
   }
-
-  const links = song ? listenLinks(song) : null;
 
   return (
     <AnimatePresence>
@@ -118,25 +116,22 @@ export function SongDetail({ song, onClose }) {
               </div>
             )}
 
-            {song.lyrics ? (
-              <div className="lyrics">{song.lyrics}</div>
-            ) : (
-              <p className="lyrics-note">
-                Les paroles de cette chanson sont protégées par le droit d’auteur. Retrouve-les et écoute-la ici 👇
-              </p>
+            {song.lyrics && <div className="lyrics">{song.lyrics}</div>}
+
+            {song.story && (
+              <section className="song-story" aria-labelledby="story-title">
+                <h3 id="story-title">📜 L’histoire de la chanson</h3>
+                <p>{song.story}</p>
+              </section>
+            )}
+
+            {!song.lyrics && (
+              <p className="lyrics-note">Les paroles de cette chanson sont protégées par le droit d’auteur : elles ne sont pas reproduites ici.</p>
             )}
 
             <div className="song-actions">
-              {!song.lyrics && (
-                <a className="pill red" href={links.lyrics} target="_blank" rel="noopener noreferrer">
-                  📖 Paroles
-                </a>
-              )}
-              <a className="pill red" href={links.youtube} target="_blank" rel="noopener noreferrer">
-                ▶ YouTube
-              </a>
-              <a className="pill" href={links.spotify} target="_blank" rel="noopener noreferrer">
-                ♫ Spotify
+              <a className="pill red" href={listenLink(song)} target="_blank" rel="noopener noreferrer">
+                🎧 Écouter la chanson
               </a>
             </div>
           </div>
