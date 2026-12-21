@@ -11,6 +11,13 @@ export default defineConfig({
     target: "es2020",
   },
   test: {
-    environment: "node",
+    environment: "jsdom",
+    // Un seul environnement jsdom par processus, chaque fichier reste isolé.
+    pool: "vmThreads",
+    setupFiles: ["src/test/setup.js"],
+    css: false,
+    // Rapport lisible dans le terminal et résumé JUnit pour GitHub Actions.
+    reporters: process.env.CI ? ["default", "junit"] : ["default"],
+    outputFile: { junit: "reports/junit.xml" },
   },
 });

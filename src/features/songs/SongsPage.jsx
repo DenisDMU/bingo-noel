@@ -1,30 +1,24 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { Sheet } from "../../components/Sheet.jsx";
 import { SONGS } from "../../data/songs.js";
 import { useFx } from "../../effects/fxContext.js";
 import { pick } from "../../lib/random.js";
-import { FILTERS, filterSongs, listenLinks } from "./songs.js";
+import { SongDetail } from "./SongDetail.jsx";
+import { FILTERS, filterSongs } from "./songs.js";
 import "./songs.css";
 
 export function SongsPage({ hidden }) {
   const fx = useFx();
   const [filter, setFilter] = useState("all");
-  const [highlight, setHighlight] = useState(null);
-  const cardRefs = useRef({});
+  const [open, setOpen] = useState(null);
   const songs = filterSongs(SONGS, filter);
+  const close = useCallback(() => setOpen(null), []);
 
   function surprise() {
-    const others = songs.filter((s) => s.title !== highlight);
-    const song = pick(others.length ? others : songs);
-    setHighlight(song.title);
     fx.buzz(15);
-    requestAnimationFrame(() => {
-      const card = cardRefs.current[song.title];
-      card?.scrollIntoView({ behavior: "smooth", block: "center" });
-      const r = card?.getBoundingClientRect();
-      if (r) setTimeout(() => fx.confetti(40, r.left + r.width / 2, r.top + r.height / 2), 450);
-    });
+    fx.confetti(40);
+    setOpen(pick(songs));
   }
 
   return (
@@ -51,22 +45,16 @@ export function SongsPage({ hidden }) {
 
       <ul className="songs">
         <AnimatePresence mode="popLayout" initial={false}>
-          {songs.map((song, i) => {
-            const links = listenLinks(song);
-            const active = highlight === song.title;
-            return (
-              <motion.li
-                key={song.title}
-                ref={(el) => {
-                  cardRefs.current[song.title] = el;
-                }}
-                layout
-                className={`song${active ? " active" : ""}`}
-                initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: active ? 1.03 : 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ type: "spring", stiffness: 340, damping: 26, delay: Math.min(i, 10) * 0.025 }}
-              >
+          {songs.map((song, i) => (
+            <motion.li
+              key={song.title}
+              layout
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 340, damping: 26, delay: Math.min(i, 10) * 0.025 }}
+            >
+              <button type="button" className="song" onClick={() => setOpen(song)}>
                 <span className="song-emoji" aria-hidden="true">
                   {song.emoji}
                 </span>
@@ -77,20 +65,19 @@ export function SongsPage({ hidden }) {
                     {song.year ? ` · ${song.year}` : ""}
                   </small>
                 </span>
-                <span className="song-links">
-                  <a className="listen yt" href={links.youtube} target="_blank" rel="noopener noreferrer" aria-label={`Écouter ${song.title} sur YouTube`}>
-                    ▶
-                  </a>
-                  <a className="listen sp" href={links.spotify} target="_blank" rel="noopener noreferrer" aria-label={`Écouter ${song.title} sur Spotify`}>
-                    ♫
-                  </a>
+                <span className="song-badges" aria-hidden="true">
+                  {song.tune && <i>♪</i>}
+                  {song.lyrics && <i>📖</i>}
+                  <span className="chev">›</span>
                 </span>
-              </motion.li>
-            );
-          })}
+              </button>
+            </motion.li>
+          ))}
         </AnimatePresence>
       </ul>
-      <p className="songs-note">▶ YouTube · ♫ Spotify</p>
+      <p className="songs-note">♪ mélodie à écouter dans l’app · 📖 paroles dans l’app</p>
+
+      <SongDetail song={open} onClose={close} />
     </Sheet>
   );
 }

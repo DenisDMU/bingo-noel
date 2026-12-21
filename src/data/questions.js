@@ -121,4 +121,79 @@ export const QUESTIONS = [
     answers: ["24", "25", "30", "31"],
     explanation: "Une case par jour, du 1er au 24 décembre.",
   },
+  {
+    question: "Quel compositeur a écrit le ballet « Casse-Noisette » ?",
+    answers: ["Tchaïkovski", "Prokofiev", "Stravinsky", "Rachmaninov"],
+    explanation: "Il a été créé en 1892 à Saint-Pétersbourg.",
+  },
+  {
+    question: "Qui a écrit « Un chant de Noël », l’histoire d’Ebenezer Scrooge ?",
+    answers: ["Charles Dickens", "Jules Verne", "Victor Hugo", "Oscar Wilde"],
+    explanation: "Le conte a été publié en 1843.",
+  },
+  {
+    question: "Quelle plante rouge est surnommée « étoile de Noël » ?",
+    answers: ["Le poinsettia", "L’amaryllis", "Le cyclamen", "La rose de Noël"],
+    explanation: "Elle est originaire du Mexique.",
+  },
+  {
+    question: "Quel saint est fêté le 6 décembre ?",
+    answers: ["Saint Nicolas", "Saint Martin", "Saint Éloi", "Saint Sylvestre"],
+    explanation: "Une grande fête dans l’Est de la France et en Belgique.",
+  },
+  {
+    question: "Quel pays offre chaque année le grand sapin de Trafalgar Square, à Londres ?",
+    answers: ["La Norvège", "Le Danemark", "La Suède", "Le Canada"],
+    explanation: "Un merci pour l’aide britannique pendant la Seconde Guerre mondiale.",
+  },
+  {
+    question: "Comment s’appelle le gâteau roulé du réveillon en France ?",
+    answers: ["La bûche de Noël", "Le kouglof", "Le pandoro", "Le panettone"],
+    explanation: "Elle rappelle la grosse bûche qu’on faisait brûler dans la cheminée.",
+  },
+  {
+    question: "Le panettone est un gâteau de Noël originaire de quelle ville ?",
+    answers: ["Milan", "Rome", "Naples", "Venise"],
+    explanation: "Une brioche aux fruits confits et aux raisins secs.",
+  },
+  {
+    question: "Quel jour fête-t-on la Saint-Sylvestre ?",
+    answers: ["Le 31 décembre", "Le 1er janvier", "Le 24 décembre", "Le 6 janvier"],
+    explanation: "C’est le réveillon du Nouvel An.",
+  },
+  {
+    question: "En Suède, quelle sainte porte une couronne de bougies le 13 décembre ?",
+    answers: ["Sainte Lucie", "Sainte Catherine", "Sainte Barbe", "Sainte Geneviève"],
+    explanation: "Son nom vient du latin « lux », la lumière.",
+  },
+  {
+    question: "Dans « Le Pôle Express », comment l’enfant voyage-t-il jusqu’au pôle Nord ?",
+    answers: ["En train", "En traîneau", "En avion", "En bateau"],
+    explanation: "Le film d’animation est sorti en 2004.",
+  },
+  {
+    question: "Comment s’appelle le bonhomme de neige de « La Reine des neiges » ?",
+    answers: ["Olaf", "Sven", "Kristoff", "Hans"],
+    explanation: "Sven, c’est le renne !",
+  },
+  {
+    question: "En Provence, que sème-t-on dans une coupelle le 4 décembre ?",
+    answers: ["Du blé", "Des lentilles", "Du riz", "Des haricots"],
+    explanation: "C’est le blé de la Sainte-Barbe : s’il pousse bien, l’année sera bonne.",
+  },
+  {
+    question: "Dans quelle ville se trouve le célèbre sapin du Rockefeller Center ?",
+    answers: ["New York", "Chicago", "Boston", "Washington"],
+    explanation: "Il est illuminé chaque année depuis les années 1930.",
+  },
+  {
+    question: "De quelle couleur est le Grinch ?",
+    answers: ["Vert", "Rouge", "Bleu", "Violet"],
+    explanation: "Le personnage a été inventé par le Dr Seuss en 1957.",
+  },
+  {
+    question: "Que mange-t-on traditionnellement avec la dinde aux États-Unis et au Royaume-Uni ?",
+    answers: ["De la sauce aux canneberges", "De la sauce béarnaise", "Du ketchup", "De la moutarde"],
+    explanation: "Une sauce aigre-douce aux petites baies rouges.",
+  },
 ];

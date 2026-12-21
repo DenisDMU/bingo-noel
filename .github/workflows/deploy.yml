@@ -1,7 +1,8 @@
 name: CI / Déploiement
 
-# Chaque push sur main : vérifications, build, puis mise en ligne sur GitHub Pages.
-# Les pull requests passent seulement par les vérifications.
+# Trois étapes qui s'enchaînent : Tests → Build → Deploy.
+# Chaque push sur main est mis en ligne si les tests et le build passent.
+# Les pull requests passent seulement par Tests et Build.
 on:
   push:
     branches: [main]
@@ -16,8 +17,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    name: 🧪 Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Tests unitaires et de composants (Vitest + Testing Library)
+        run: npm run test
+        env:
+          CI: true
+
+      - name: Résumé des tests
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            if (!fs.existsSync("reports/junit.xml")) process.exit(0);
+            const xml = fs.readFileSync("reports/junit.xml", "utf8");
+            const n = (k) => Number((xml.match(new RegExp(`<testsuites[^>]* ${k}="(\\d+)"`)) || [])[1] || 0);
+            const total = n("tests"), failed = n("failures") + n("errors"), skipped = n("skipped");
+            const line = `| ${total} | ${total - failed - skipped} | ${failed} | ${skipped} |`;
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              `### 🧪 Tests\n\n| Total | ✅ Réussis | ❌ Échoués | ⏭️ Ignorés |\n|---|---|---|---|\n${line}\n`);
+          '
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rapport-tests
+          path: reports/junit.xml
+          if-no-files-found: ignore
+
   build:
-    name: Lint, tests et build
+    name: 📦 Build
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,14 +75,14 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run lint
-      - run: npm run test
       - run: npm run build
 
       - name: Vérifier le service worker généré
         run: |
           test -f dist/sw.js
           ! grep -q "__VERSION__\|__PRECACHE__" dist/sw.js
+          echo "### 📦 Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "Version du service worker : \`$(grep -o 'VERSION = "[^"]*"' dist/sw.js | cut -d'"' -f2)\`" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
@@ -43,7 +90,7 @@ jobs:
           path: dist
 
   deploy:
-    name: Mise en ligne
+    name: 🚀 Deploy
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

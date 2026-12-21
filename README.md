@@ -10,9 +10,9 @@ Petite application web à installer sur son téléphone pour pimenter les soiré
 
 ## Fonctionnalités
 
-- **🎄 Bingo** : grille de clichés tirés au hasard parmi 60 situations, 4 tailles au choix via le bouton ❄️ (3×3, 4×4, 4×6, 5×5). Lignes, colonnes et diagonales sont détectées automatiquement.
-- **❓ Quiz** : 10 questions sur les traditions de Noël, tirées parmi 24, avec une explication après chaque réponse.
-- **🎶 Chants** : les grands classiques de Noël en français et en anglais (de *Petit Papa Noël* à Mariah Carey), à écouter sur YouTube ou Spotify, avec un bouton 🎲 Surprise.
+- **🎄 Bingo** : grille de clichés tirés au hasard parmi 80 situations, 4 tailles au choix via le bouton ❄️ (3×3, 4×4, 4×6, 5×5). Lignes, colonnes et diagonales sont détectées automatiquement.
+- **❓ Quiz** : 10 questions sur les traditions de Noël, tirées parmi 39, avec une explication après chaque réponse.
+- **🎶 Chants** : les grands classiques en français et en anglais (de *Petit Papa Noël* à Mariah Carey). Chaque chanson a sa page : paroles et mélodie en boîte à musique jouée par l'app pour les chants du domaine public, liens paroles / YouTube / Spotify pour les autres. Bouton 🎲 Surprise.
 - **⏳ Jusqu'à Noël** : compte à rebours en direct jusqu'au 25 décembre.
 - **Animations** : traîneau du Père Noël, neige, confettis, cases qui tombent comme des cadeaux, chiffres qui basculent, vibration à chaque bingo.
 - **Comme une vraie app** : installable sur l'écran d'accueil, plein écran, hors ligne, partie sauvegardée, **mise à jour automatique** à chaque déploiement.
@@ -25,7 +25,8 @@ Petite application web à installer sur son téléphone pour pimenter les soiré
 | Interface | [React 19](https://react.dev) |
 | Animations | [Motion](https://motion.dev) pour l'interface, un moteur canvas maison pour la neige, les confettis et le traîneau |
 | Build | [Vite](https://vite.dev) |
-| Qualité | [ESLint](https://eslint.org), tests [Vitest](https://vitest.dev) |
+| Qualité | [ESLint](https://eslint.org), tests [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) |
+| Son | Web Audio API (boîte à musique, sans fichier audio) |
 | PWA | manifest + service worker généré au build |
 | CI/CD | GitHub Actions → GitHub Pages |
 
@@ -44,13 +45,14 @@ src/
 ├── features/
 │   ├── bingo/                # bingo.js (règles) · useBingo.js (état + sauvegarde) · composants
 │   ├── quiz/                 # quiz.js (partie, verdict) · QuizPage.jsx
-│   ├── songs/                # songs.js (filtres, liens d'écoute) · SongsPage.jsx
+│   ├── songs/                # songs.js (filtres, liens) · musicBox.js (Web Audio) · SongsPage · SongDetail
 │   ├── countdown/            # countdown.js (calcul) · CountdownPage.jsx
 │   └── install/              # bouton « Installer l'app »
 ├── data/                     # les situations, les questions et les chants
 ├── lib/                      # utilitaires (hasard, stockage, vibration)
 ├── pwa/                      # enregistrement et mise à jour du service worker
 ├── styles/                   # thème et styles globaux
+├── test/                     # préparation des tests de composants (jsdom, effets factices)
 └── service-worker.js         # modèle du service worker
 build/
 └── service-worker-plugin.js  # plugin Vite qui génère sw.js
@@ -65,13 +67,15 @@ Quelques choix :
 
 ## Déploiement et mises à jour
 
-Chaque push sur `main` lance le workflow [`deploy.yml`](.github/workflows/deploy.yml) :
+Chaque push sur `main` lance le workflow [`deploy.yml`](.github/workflows/deploy.yml), en trois étapes :
 
-1. lint, tests et build ;
-2. vérification que le service worker a bien été généré ;
-3. mise en ligne sur GitHub Pages.
+| Étape | Ce qu'elle fait |
+|---|---|
+| 🧪 **Tests** | ESLint, puis tous les tests Vitest. Le résumé (réussis / échoués) s'affiche dans GitHub Actions. |
+| 📦 **Build** | Build de production et vérification du service worker généré. |
+| 🚀 **Deploy** | Mise en ligne sur GitHub Pages. |
 
-Les pull requests passent par les mêmes vérifications, sans mise en ligne.
+Chaque étape attend que la précédente réussisse. Les pull requests passent par Tests et Build, sans mise en ligne.
 
 Côté téléphone, l'app installée vérifie s'il existe une nouvelle version à chaque ouverture. Si c'est le cas, elle la télécharge, l'active et se recharge toute seule. La grille en cours est conservée.
 
@@ -83,7 +87,7 @@ Prérequis : Node.js 22 ou plus récent (voir `.nvmrc`).
 npm install
 npm run dev       # serveur de développement
 npm run lint      # ESLint
-npm run test      # tests Vitest
+npm run test      # tests Vitest (logique + composants React)
 npm run build     # build de production dans dist/
 npm run preview   # tester le build (service worker compris)
 ```
@@ -93,7 +97,7 @@ npm run preview   # tester le build (service worker compris)
 - **Les situations du bingo** : `src/data/situations.js` (ajouter à la fin, sans réordonner : la sauvegarde garde les numéros des cases)
 - **Les questions du quiz** : `src/data/questions.js` (la bonne réponse est toujours la première, l'ordre est mélangé à l'affichage)
 - **Les tailles de grille** : `SIZES` dans `src/features/bingo/bingo.js`
-- **Les chants** : `src/data/songs.js` (pas de paroles ni d'audio, pour respecter les droits d'auteur : l'app ouvre la chanson sur YouTube ou Spotify)
+- **Les chants** : `src/data/songs.js`. Les paroles (`lyrics`) et la mélodie (`tune`, notes écrites `"E4:1 G4:0.5 …"`) ne sont à mettre que pour les chants du domaine public ; un test le vérifie.
 
 ## Installer l'app sur un téléphone
 
