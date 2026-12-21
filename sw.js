@@ -1,6 +1,6 @@
 // Met l'app en cache pour qu'elle marche hors ligne.
 // Change VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = "bingo-noel-v1";
+const VERSION = "bingo-noel-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,12 +27,24 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  // La page : toujours la version en ligne si possible (mises à jour immédiates), le cache hors ligne.
+  if (req.mode === "navigate") {
+    e.respondWith(
+      caches.open(VERSION).then((cache) =>
+        fetch(req)
+          .then((res) => { if (res.ok) cache.put("./index.html", res.clone()); return res; })
+          .catch(async () => (await cache.match("./index.html")) || cache.match("./"))
+      )
+    );
+    return;
+  }
+  // Le reste (icônes, manifest) : cache d'abord, mis à jour en arrière-plan.
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: true });
       const network = fetch(req)
         .then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })
-        .catch(() => cached || (req.mode === "navigate" ? cache.match("./index.html") : undefined));
+        .catch(() => cached);
       if (cached) { e.waitUntil(network.catch(() => {})); return cached; }
       return network;
     })
